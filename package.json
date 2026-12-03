@@ -1,0 +1,9 @@
+{
+  "name": "conta-certa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site com calculadoras de IMC, TMB e salário líquido.",
+  "scripts": {
+    "test": "node tests/calculations.test.js"
+  }
+}

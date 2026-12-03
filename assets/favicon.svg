@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Conta Certa">
+  <rect width="64" height="64" rx="15" fill="#167d68"/>
+  <path d="M17 18h30v28H17z" fill="#fff" opacity=".98"/>
+  <path d="M22 23h20v6H22z" fill="#ddefe9"/>
+  <g fill="#167d68">
+    <rect x="22" y="34" width="5" height="5" rx="1"/>
+    <rect x="30" y="34" width="5" height="5" rx="1"/>
+    <rect x="38" y="34" width="5" height="5" rx="1"/>
+  </g>
+</svg>

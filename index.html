@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Calcule seu IMC, estime sua taxa metabólica basal e simule o salário líquido com as tabelas brasileiras de 2026."
+    >
+    <meta name="theme-color" content="#17324d">
+    <title>Conta Certa | Calculadoras do dia a dia</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#inicio" aria-label="Conta Certa — voltar ao início">
+          <span class="brand-mark" aria-hidden="true">CC</span>
+          <span>Conta Certa</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegação principal">
+          <a href="#imc">IMC</a>
+          <a href="#tmb">TMB</a>
+          <a href="#salario">Salário</a>
+          <a href="#metodos">Como funciona</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero" id="inicio">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Cálculos rápidos e transparentes</p>
+            <h1>Três contas úteis, em um só lugar.</h1>
+            <p class="hero-text">
+              Calcule seu IMC, estime o gasto do corpo em repouso e simule o
+              salário líquido. Você informa os dados e o site mostra o resultado
+              com uma explicação simples.
+            </p>
+            <a class="button button-primary" href="#atalhos">Escolher uma calculadora</a>
+          </div>
+
+          <aside class="hero-note" aria-label="Informações sobre o projeto">
+            <p class="note-label">Projeto acadêmico</p>
+            <p class="note-title">Feito do zero com HTML, CSS e JavaScript.</p>
+            <p>
+              Funciona no computador e no celular, sem cadastro e sem enviar
+              seus dados para nenhum servidor.
+            </p>
+          </aside>
+        </div>
+
+        <div class="container quick-links" id="atalhos" aria-label="Escolha uma calculadora">
+          <a class="quick-card" href="#imc">
+            <span class="quick-number" aria-hidden="true">01</span>
+            <span>
+              <strong>IMC</strong>
+              <small>Relação entre peso e altura</small>
+            </span>
+          </a>
+          <a class="quick-card" href="#tmb">
+            <span class="quick-number" aria-hidden="true">02</span>
+            <span>
+              <strong>Taxa metabólica basal</strong>
+              <small>Gasto de energia em repouso</small>
+            </span>
+          </a>
+          <a class="quick-card" href="#salario">
+            <span class="quick-number" aria-hidden="true">03</span>
+            <span>
+              <strong>Salário líquido</strong>
+              <small>Simulação com tabelas de 2026</small>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <section class="calculator-section" id="imc" aria-labelledby="titulo-imc">
+        <div class="container">
+          <header class="section-heading">
+            <div>
+              <p class="eyebrow">Saúde · 01</p>
+              <h2 id="titulo-imc">Calculadora de IMC</h2>
+            </div>
+            <p>
+              O Índice de Massa Corporal compara peso e altura para indicar uma
+              faixa de referência para adultos.
+            </p>
+          </header>
+
+          <div class="calculator-card">
+            <form class="calculator-form" id="form-imc" novalidate>
+              <div class="form-heading">
+                <h3>Informe seus dados</h3>
+                <p>Use ponto ou vírgula para separar as casas decimais.</p>
+              </div>
+
+              <div class="field-grid">
+                <div class="field-group">
+                  <label for="imc-peso">Peso</label>
+                  <div class="input-with-unit">
+                    <input
+                      id="imc-peso"
+                      name="peso"
+                      type="text"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      placeholder="Ex.: 70,5"
+                      aria-describedby="imc-peso-ajuda imc-peso-erro"
+                    >
+                    <span aria-hidden="true">kg</span>
+                  </div>
+                  <small class="field-help" id="imc-peso-ajuda">Entre 20 e 350 kg</small>
+                  <small class="field-error" id="imc-peso-erro"></small>
+                </div>
+
+                <div class="field-group">
+                  <label for="imc-altura">Altura</label>
+                  <div class="input-with-unit">
+                    <input
+                      id="imc-altura"
+                      name="altura"
+                      type="text"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      placeholder="Ex.: 175"
+                      aria-describedby="imc-altura-ajuda imc-altura-erro"
+                    >
+                    <span aria-hidden="true">cm</span>
+                  </div>
+                  <small class="field-help" id="imc-altura-ajuda">Entre 100 e 250 cm</small>
+                  <small class="field-error" id="imc-altura-erro"></small>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button class="button button-primary" type="submit">Calcular IMC</button>
+                <button class="button button-secondary" type="button" data-reset="imc">Limpar</button>
+              </div>
+            </form>
+
+            <div class="result-panel" id="resultado-imc" aria-live="polite" aria-atomic="true">
+              <div class="result-placeholder">
+                <span class="placeholder-mark" aria-hidden="true">IMC</span>
+                <h3>Seu resultado aparecerá aqui</h3>
+                <p>Preencha o peso e a altura para fazer o cálculo.</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="section-disclaimer">
+            O IMC é uma referência geral e não substitui avaliação médica ou nutricional.
+          </p>
+        </div>
+      </section>
+
+      <section class="calculator-section section-tinted" id="tmb" aria-labelledby="titulo-tmb">
+        <div class="container">
+          <header class="section-heading">
+            <div>
+              <p class="eyebrow">Energia · 02</p>
+              <h2 id="titulo-tmb">Calculadora de TMB</h2>
+            </div>
+            <p>
+              A Taxa Metabólica Basal estima quantas calorias o corpo utiliza por
+              dia para manter as funções vitais em repouso.
+            </p>
+          </header>
+
+          <div class="calculator-card">
+            <form class="calculator-form" id="form-tmb" novalidate>
+              <div class="form-heading">
+                <h3>Informe seus dados</h3>
+                <p>A equação utilizada é a de Mifflin–St Jeor.</p>
+              </div>
+
+              <fieldset class="choice-fieldset">
+                <legend>Sexo utilizado pela fórmula</legend>
+                <div class="choice-group">
+                  <label class="choice-card">
+                    <input type="radio" name="sexo" value="masculino" checked>
+                    <span>Masculino</span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="radio" name="sexo" value="feminino">
+                    <span>Feminino</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="field-grid three-fields">
+                <div class="field-group">
+                  <label for="tmb-idade">Idade</label>
+                  <div class="input-with-unit">
+                    <input
+                      id="tmb-idade"
+                      name="idade"
+                      type="text"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      placeholder="Ex.: 30"
+                      aria-describedby="tmb-idade-ajuda tmb-idade-erro"
+                    >
+                    <span aria-hidden="true">anos</span>
+                  </div>
+                  <small class="field-help" id="tmb-idade-ajuda">Entre 18 e 100 anos</small>
+                  <small class="field-error" id="tmb-idade-erro"></small>
+                </div>
+
+                <div class="field-group">
+                  <label for="tmb-peso">Peso</label>
+                  <div class="input-with-unit">
+                    <input
+                      id="tmb-peso"
+                      name="peso"
+                      type="text"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      placeholder="Ex.: 70,5"
+                      aria-describedby="tmb-peso-ajuda tmb-peso-erro"
+                    >
+                    <span aria-hidden="true">kg</span>
+                  </div>
+                  <small class="field-help" id="tmb-peso-ajuda">Entre 20 e 350 kg</small>
+                  <small class="field-error" id="tmb-peso-erro"></small>
+                </div>
+
+                <div class="field-group">
+                  <label for="tmb-altura">Altura</label>
+                  <div class="input-with-unit">
+                    <input
+                      id="tmb-altura"
+                      name="altura"
+                      type="text"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      placeholder="Ex.: 175"
+                      aria-describedby="tmb-altura-ajuda tmb-altura-erro"
+                    >
+                    <span aria-hidden="true">cm</span>
+                  </div>
+                  <small class="field-help" id="tmb-altura-ajuda">Entre 100 e 250 cm</small>
+                  <small class="field-error" id="tmb-altura-erro"></small>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button class="button button-primary" type="submit">Calcular TMB</button>
+                <button class="button button-secondary" type="button" data-reset="tmb">Limpar</button>
+              </div>
+            </form>
+
+            <div class="result-panel" id="resultado-tmb" aria-live="polite" aria-atomic="true">
+              <div class="result-placeholder">
+                <span class="placeholder-mark" aria-hidden="true">TMB</span>
+                <h3>Seu resultado aparecerá aqui</h3>
+                <p>Preencha idade, peso e altura para fazer a estimativa.</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="section-disclaimer">
+            A TMB é uma estimativa do gasto em repouso, não do gasto calórico total do dia.
+          </p>
+        </div>
+      </section>
+
+      <section class="calculator-section" id="salario" aria-labelledby="titulo-salario">
+        <div class="container">
+          <header class="section-heading">
+            <div>
+              <p class="eyebrow">Finanças · 03</p>
+              <h2 id="titulo-salario">Calculadora de salário líquido</h2>
+            </div>
+            <p>
+              Simule o valor mensal depois do INSS, do IRRF e de outros descontos
+              informados por você.
+            </p>
+          </header>
+
+          <div class="reference-badge">
+            <span>Referência</span>
+            <strong>Tabelas oficiais de 2026</strong>
+          </div>
+
+          <div class="calculator-card salary-card">
+            <form class="calculator-form" id="form-salario" novalidate>
+              <div class="form-heading">
+                <h3>Dados do salário</h3>
+                <p>Simulação mensal para trabalhador CLT com um único vínculo.</p>
+              </div>
+
+              <div class="field-group">
+                <label for="salario-bruto">Salário bruto mensal (em reais)</label>
+                <div class="input-with-prefix">
+                  <span aria-hidden="true">R$</span>
+                  <input
+                    id="salario-bruto"
+                    name="bruto"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    placeholder="Ex.: 5.000,00"
+                    aria-describedby="salario-bruto-ajuda salario-bruto-erro"
+                  >
+                </div>
+                <small class="field-help" id="salario-bruto-ajuda">Valor antes dos descontos</small>
+                <small class="field-error" id="salario-bruto-erro"></small>
+              </div>
+
+              <div class="field-grid">
+                <div class="field-group">
+                  <label for="salario-dependentes">Dependentes</label>
+                  <input
+                    id="salario-dependentes"
+                    name="dependentes"
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    value="0"
+                    aria-describedby="salario-dependentes-ajuda salario-dependentes-erro"
+                  >
+                  <small class="field-help" id="salario-dependentes-ajuda">De 0 a 20</small>
+                  <small class="field-error" id="salario-dependentes-erro"></small>
+                </div>
+
+                <div class="field-group">
+                  <label for="salario-outros">Outros descontos (em reais)</label>
+                  <div class="input-with-prefix">
+                    <span aria-hidden="true">R$</span>
+                    <input
+                      id="salario-outros"
+                      name="outros"
+                      type="text"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      value="0,00"
+                      aria-describedby="salario-outros-ajuda salario-outros-erro"
+                    >
+                  </div>
+                  <small class="field-help" id="salario-outros-ajuda">Vale, plano de saúde etc.</small>
+                  <small class="field-error" id="salario-outros-erro"></small>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button class="button button-primary" type="submit">Calcular salário</button>
+                <button class="button button-secondary" type="button" data-reset="salario">Limpar</button>
+              </div>
+            </form>
+
+            <div class="result-panel salary-result" id="resultado-salario" aria-live="polite" aria-atomic="true">
+              <div class="result-placeholder">
+                <span class="placeholder-mark" aria-hidden="true">R$</span>
+                <h3>O detalhamento aparecerá aqui</h3>
+                <p>Informe o salário bruto para ver cada desconto separadamente.</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="section-disclaimer">
+            É uma estimativa educacional. Benefícios, pensão, sindicato, múltiplos
+            vínculos, férias, 13º salário e regras da empresa podem alterar o valor real.
+          </p>
+        </div>
+      </section>
+
+      <section class="methods-section" id="metodos" aria-labelledby="titulo-metodos">
+        <div class="container">
+          <header class="methods-heading">
+            <p class="eyebrow">Sem caixa-preta</p>
+            <h2 id="titulo-metodos">Como os cálculos são feitos</h2>
+            <p>As fórmulas e as referências ficam visíveis para você conferir.</p>
+          </header>
+
+          <div class="methods-grid">
+            <article class="method-card">
+              <span class="method-label">IMC</span>
+              <h3>Peso dividido pela altura ao quadrado</h3>
+              <code>IMC = peso (kg) ÷ altura² (m)</code>
+              <p>
+                A classificação adotada é a referência para adultos divulgada pela
+                Organização Mundial da Saúde.
+              </p>
+              <a href="https://apps.who.int/nutrition/landscape/help.aspx?helpid=420&amp;menu=0" target="_blank" rel="noreferrer" aria-label="Consultar referência da OMS (abre em nova aba)">
+                Consultar referência da OMS
+              </a>
+            </article>
+
+            <article class="method-card">
+              <span class="method-label">TMB</span>
+              <h3>Equação de Mifflin–St Jeor</h3>
+              <code>10 × peso + 6,25 × altura − 5 × idade</code>
+              <p>
+                A constante final é +5 na equação masculina e −161 na equação feminina.
+              </p>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noreferrer" aria-label="Consultar o estudo original (abre em nova aba)">
+                Consultar o estudo original
+              </a>
+            </article>
+
+            <article class="method-card">
+              <span class="method-label">Salário</span>
+              <h3>Descontos progressivos de 2026</h3>
+              <code>Líquido = bruto − INSS − IRRF − outros</code>
+              <p>
+                O INSS é calculado por faixas. O IRRF compara as deduções legais com
+                o desconto simplificado e aplica o redutor vigente em 2026.
+              </p>
+              <div class="source-links">
+                <a href="https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal" target="_blank" rel="noreferrer" aria-label="Tabela do INSS (abre em nova aba)">Tabela do INSS</a>
+                <a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026" target="_blank" rel="noreferrer" aria-label="Tabela do IRRF (abre em nova aba)">Tabela do IRRF</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p><strong>Conta Certa</strong> · Projeto acadêmico de Desenvolvimento Web · 2026</p>
+        <a href="#inicio">Voltar ao início</a>
+      </div>
+    </footer>
+
+    <script src="js/calculations.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
